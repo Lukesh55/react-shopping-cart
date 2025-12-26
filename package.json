@@ -2,6 +2,8 @@
   "name": "react-shopping-cart",
   "version": "0.1.0",
   "private": true,
+  "main": "main.js",
+  "homepage": "./",
   "engines": {
     "node": "14.17.3"
   },
@@ -14,6 +16,7 @@
     "@types/react": "^17.0.43",
     "@types/react-dom": "^17.0.14",
     "axios": "^0.26.0",
+    "electron-is-dev": "^3.0.1",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-scripts": "^5.0.0",
@@ -26,10 +29,36 @@
     "test": "react-scripts test --silent",
     "test:watch": "npm test -- --watch",
     "test:coverage": "npm test -- --coverage --watchAll",
-    "deploy": "firebase deploy",
     "eject": "react-scripts eject",
     "lint": "eslint ./src",
-    "format": "prettier --write \"**/*.+(ts|tsx|js|json|css)\""
+    "format": "prettier --write \"**/*.+(ts|tsx|js|json|css)\"",
+    "deploy": "firebase deploy",
+    "electron": "electron .",
+    "electron-dev": "concurrently -k \"npm start\" \"wait-on http://localhost:3000 && electron .\"",
+    "electron-pack": "npm run build && electron-builder",
+    "electron-win": "npm run build && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.yourcompany.reactshoppingcart",
+    "productName": "React Shopping Cart",
+    "copyright": "Copyright © 2025",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "build/**/*",
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
   },
   "jest": {
     "collectCoverageFrom": [
@@ -80,9 +109,14 @@
     "@commitlint/config-conventional": "^16.2.1",
     "@testing-library/react-hooks": "^7.0.2",
     "@types/styled-components": "^5.1.23",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
     "firebase-tools": "^10.2.1",
     "husky": "^4.2.5",
     "lint-staged": "^10.2.10",
-    "prettier": "^2.5.1"
+    "prettier": "^2.5.1",
+    "wait-on": "^9.0.3"
   }
 }
